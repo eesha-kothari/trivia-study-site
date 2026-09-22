@@ -352,6 +352,7 @@ function order_gameplay() {
     } while (!acceptableq)
     
     document.getElementById("qask").innerText = topic[randq].q;
+    document.getElementById("q_complete").innerText = `${questionsdone.length}/${topic.length}`;
     
     if (clickedtype == "MCQ") {
         ca = Math.floor(Math.random() * 4);
