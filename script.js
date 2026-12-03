@@ -234,6 +234,10 @@ function random_gameplay() {
             document.getElementById("SA").style.display = "inline";
             document.getElementById("MC").style.display = "none";
             document.getElementById("showoptions").style.display = "none";
+            if(clickedtopic.toLowerCase().includes("german")) {
+                console.log(true);
+                document.getElementById("german_colors").style.display = "block";
+            }
         }
     }
     document.getElementById("loading").style.display = "none";
@@ -290,14 +294,42 @@ function checksaq() {
         document.getElementById("statecorrect").style.color = "green";
         document.getElementById("statecorrect").innerText = "CORRECT";
         if (ic == 0) questionsdone.push(randq);
-        setTimeout(saqreset, 1000);
+        if(clickedtopic.toLowerCase().includes("german")) {
+            if(topic[randq].a.substring(0,3) == "der") {
+                document.getElementById("saqans").style.backgroundColor = "orange";
+                document.getElementById("saqans").style.color = "white";
+            } else if (topic[randq].a.substring(0,3) == "die") {
+                document.getElementById("saqans").style.backgroundColor = "purple";
+                document.getElementById("saqans").style.color = "white";
+            } else if (topic[randq].a.substring(0,3) == "das") {
+                document.getElementById("saqans").style.backgroundColor = "turquoise";
+                document.getElementById("saqans").style.color = "white";
+            }
+            setTimeout(saqreset, 2000);
+        } else {
+            setTimeout(saqreset, 1000);
+        }
     } else {
         document.getElementById("statecorrect").style.color = "red";
         document.getElementById("statecorrect").innerText = "INCORRECT";
         ic++;
         if (ic >= 3) {
             document.getElementById("statecorrect").innerText = ("INCORRECT; CORRECT ANSWER: " + topic[randq].a);
-            setTimeout(saqreset, 2000);
+            if(clickedtopic.toLowerCase().includes("german")) {
+                if(topic[randq].a.substring(0,3) == "der") {
+                    document.getElementById("saqans").style.backgroundColor = "orange";
+                    document.getElementById("saqans").style.color = "white";
+                } else if (topic[randq].a.substring(0,3) == "die") {
+                    document.getElementById("saqans").style.backgroundColor = "purple";
+                    document.getElementById("saqans").style.color = "white";
+                } else if (topic[randq].a.substring(0,3) == "das") {
+                    document.getElementById("saqans").style.backgroundColor = "turquoise";
+                    document.getElementById("saqans").style.color = "white";
+                }
+                setTimeout(saqreset, 2000);
+            } else {
+                setTimeout(saqreset, 1000);
+            }
         } else {
             setTimeout(() => {
                 document.getElementById("saqans").value = "";
@@ -310,6 +342,8 @@ function checksaq() {
 function saqreset() {
     document.getElementById("saqans").value = "";
     ic = 0;
+    document.getElementById("saqans").style.color = "black";
+    document.getElementById("saqans").style.backgroundColor = "white";
     document.getElementById("statecorrect").innerText = "";
     if (endingtype == "random") {
         random_gameplay();
@@ -370,6 +404,9 @@ function order_gameplay() {
         document.getElementById("SA").style.display = "inline";
         document.getElementById("MC").style.display = "none";
         document.getElementById("showoptions").style.display = "none";
+        if(clickedtopic.toLowerCase().includes("german")) {
+            document.getElementById("german_colors").style.display = "block";
+        }
     }
     document.getElementById("loading").style.display = "none";
 }
