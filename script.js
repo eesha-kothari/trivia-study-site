@@ -296,13 +296,13 @@ function checksaq() {
         if (ic == 0) questionsdone.push(randq);
         if(clickedtopic.toLowerCase().includes("german")) {
             if(topic[randq].a.substring(0,3) == "der") {
-                document.getElementById("saqans").style.backgroundColor = "orange";
+                document.getElementById("saqans").style.backgroundColor = "blue";
                 document.getElementById("saqans").style.color = "white";
             } else if (topic[randq].a.substring(0,3) == "die") {
-                document.getElementById("saqans").style.backgroundColor = "purple";
+                document.getElementById("saqans").style.backgroundColor = "pink";
                 document.getElementById("saqans").style.color = "white";
             } else if (topic[randq].a.substring(0,3) == "das") {
-                document.getElementById("saqans").style.backgroundColor = "turquoise";
+                document.getElementById("saqans").style.backgroundColor = "purple";
                 document.getElementById("saqans").style.color = "white";
             }
             setTimeout(saqreset, 2000);
