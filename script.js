@@ -299,13 +299,13 @@ function checksaq() {
                 document.getElementById("saqans").style.backgroundColor = "blue";
                 document.getElementById("saqans").style.color = "white";
             } else if (topic[randq].a.substring(0,3) == "die") {
-                document.getElementById("saqans").style.backgroundColor = "pink";
+                document.getElementById("saqans").style.backgroundColor = "hotpink";
                 document.getElementById("saqans").style.color = "white";
             } else if (topic[randq].a.substring(0,3) == "das") {
                 document.getElementById("saqans").style.backgroundColor = "purple";
                 document.getElementById("saqans").style.color = "white";
             }
-            setTimeout(saqreset, 2000);
+            setTimeout(saqreset, 1000);
         } else {
             setTimeout(saqreset, 1000);
         }
@@ -317,13 +317,13 @@ function checksaq() {
             document.getElementById("statecorrect").innerText = ("INCORRECT; CORRECT ANSWER: " + topic[randq].a);
             if(clickedtopic.toLowerCase().includes("german")) {
                 if(topic[randq].a.substring(0,3) == "der") {
-                    document.getElementById("saqans").style.backgroundColor = "orange";
+                    document.getElementById("saqans").style.backgroundColor = "blue";
                     document.getElementById("saqans").style.color = "white";
                 } else if (topic[randq].a.substring(0,3) == "die") {
-                    document.getElementById("saqans").style.backgroundColor = "purple";
+                    document.getElementById("saqans").style.backgroundColor = "hotpink";
                     document.getElementById("saqans").style.color = "white";
                 } else if (topic[randq].a.substring(0,3) == "das") {
-                    document.getElementById("saqans").style.backgroundColor = "turquoise";
+                    document.getElementById("saqans").style.backgroundColor = "purple";
                     document.getElementById("saqans").style.color = "white";
                 }
                 setTimeout(saqreset, 2000);
